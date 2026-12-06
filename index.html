@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A09">
+<meta name="description" content="Comunidade, mentoria, newsletter e canal no YouTube.">
+<title>Seu Nome · Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0A0A09; --fg:#F4F2EC; --muted:#A3A097; --soft:#D3CFC5; --line:rgba(255,255,255,.1);
+  --card:#141412; --card-hover:#1B1B18;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+img,svg{max-width:100%}
+
+.wrap{max-width:560px;margin:0 auto;padding:56px 20px 72px}
+
+/* perfil */
+.profile{text-align:center}
+.avatar{width:104px;height:104px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  font:400 40px/1 var(--serif);color:var(--fg);border:1px solid var(--line);
+  background:radial-gradient(circle at 30% 25%,#3b372e,#15140f 70%)}
+h1{margin:0;font:400 42px/1.1 var(--serif);letter-spacing:-.01em}
+.handle{display:inline-block;margin-top:6px;color:var(--muted);font-size:15px}
+.handle:hover{color:var(--fg)}
+.tagline{max-width:400px;margin:18px auto 0;color:var(--muted)}
+.tagline strong{color:var(--fg);font-weight:600}
+
+/* cards principais */
+.cards{display:grid;gap:16px;margin-top:36px}
+.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:320px;padding:24px;border-radius:24px;border:1px solid var(--line);background:var(--art);
+  transition:border-color .3s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(10,10,9,.94) 18%,rgba(10,10,9,.25) 72%)}
+.card:hover{border-color:rgba(255,255,255,.28)}
+.eyebrow{position:absolute;top:18px;left:18px;padding:6px 12px;border-radius:999px;font-size:13px;
+  background:rgba(10,10,9,.55);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.eyebrow b{font-weight:600}
+.card h2{margin:0 0 6px;font:400 30px/1.15 var(--serif)}
+.card p{margin:0 0 18px;max-width:42ch;color:var(--soft);font-size:15px}
+.card p b{color:var(--fg);font-weight:600}
+
+/* botão com texto que rola no hover */
+.cta{align-self:flex-start;display:block;height:44px;overflow:hidden;border-radius:999px;
+  background:var(--fg);color:#0A0A09;font-size:14px;font-weight:600}
+.cta span{display:block;padding:0 22px;line-height:44px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cta span,.card:focus-visible .cta span{transform:translateY(-100%)}
+
+/* newsletter */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:56px 0 16px}
+.sec-head h2{margin:0;font:400 32px/1.1 var(--serif)}
+.sec-head a{color:var(--muted);font-size:14px}
+.sec-head a:hover{color:var(--fg)}
+.post{display:block;margin-bottom:12px;padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+  transition:background .25s,border-color .25s}
+.post:hover{background:var(--card-hover);border-color:rgba(255,255,255,.22)}
+.post h3{margin:0 0 8px;font:400 22px/1.25 var(--serif)}
+.post p{margin:0 0 12px;color:var(--muted);font-size:15px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post small{font-size:13px;font-weight:500;color:var(--fg)}
+
+footer{margin-top:56px;text-align:center;color:var(--muted);font:400 24px/1 var(--serif)}
+
+/* entrada única ao carregar */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.wrap>*:nth-child(2){animation-delay:.12s}
+.wrap>*:nth-child(3){animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){
+  .wrap>*{animation:none}
+  .cta span{transition:none}
+}
+@media (max-width:380px){h1{font-size:36px}.card h2{font-size:26px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="profile">
+    <div class="avatar" role="img" aria-label="Foto de perfil">SN</div>
+    <h1>Seu Nome</h1>
+    <a class="handle" href="#">@seuusuario</a>
+    <p class="tagline"><strong>Sua frase de impacto aqui.</strong> Uma linha sobre o que você faz e o que compartilha.</p>
+  </header>
+
+  <section class="cards" aria-label="Links principais">
+    <a class="card" href="#" style="--art:radial-gradient(120% 90% at 15% 0%,#2f4f5f,#0f1a20 62%)">
+      <span class="eyebrow">Comunidade <b>gratuita</b></span>
+      <h2>Nome da comunidade</h2>
+      <p>Uma frase curta explicando o que a pessoa ganha ao entrar.</p>
+      <span class="cta"><span>Entrar agora</span><span aria-hidden="true">Entrar agora</span></span>
+    </a>
+
+    <a class="card" href="#" style="--art:radial-gradient(120% 90% at 85% 0%,#6d5b39,#1b150c 62%)">
+      <span class="eyebrow">Mentoria de <b>3 meses</b></span>
+      <h2>Nome da mentoria</h2>
+      <p>Descreva em uma linha o resultado que você ajuda a alcançar.</p>
+      <span class="cta"><span>Fazer aplicação</span><span aria-hidden="true">Fazer aplicação</span></span>
+    </a>
+
+    <a class="card" href="#" style="--art:radial-gradient(120% 90% at 20% 0%,#563548,#1a0f15 62%)">
+      <span class="eyebrow">Uma carta <b>toda semana</b></span>
+      <h2>Nome da newsletter</h2>
+      <p>Última carta: título da edição mais recente.</p>
+      <span class="cta"><span>Receber no e‑mail</span><span aria-hidden="true">Receber no e‑mail</span></span>
+    </a>
+
+    <a class="card" href="#" style="--art:radial-gradient(120% 90% at 80% 0%,#5e2d2d,#190d0d 62%)">
+      <span class="eyebrow">YouTube</span>
+      <h2>Nome do canal</h2>
+      <p><b>+ de 10 mil</b> inscritos e <b>50</b> vídeos publicados.</p>
+      <span class="cta"><span>Assistir no canal</span><span aria-hidden="true">Assistir no canal</span></span>
+    </a>
+  </section>
+
+  <section aria-labelledby="news-title">
+    <div class="sec-head">
+      <h2 id="news-title">Newsletter</h2>
+      <a href="#">Receber toda semana</a>
+    </div>
+
+    <a class="post" href="#">
+      <h3>Título da edição mais recente</h3>
+      <p>Um trecho de duas ou três linhas que desperte a curiosidade e faça a pessoa querer ler o resto da carta.</p>
+      <small>Ler newsletter</small>
+    </a>
+    <a class="post" href="#">
+      <h3>Título de uma edição anterior</h3>
+      <p>Outro trecho curto, com o gancho principal do texto, que aparece cortado depois da terceira linha para manter os cards com a mesma altura.</p>
+      <small>Ler newsletter</small>
+    </a>
+    <a class="post" href="#">
+      <h3>Mais uma edição para mostrar</h3>
+      <p>Resumo curto da edição, direto ao ponto, com o motivo pelo qual vale a pena abrir a carta e ler até o fim.</p>
+      <small>Ler newsletter</small>
+    </a>
+  </section>
+
+  <footer>Seu Logo</footer>
+</main>
+</body>
+</html>
